@@ -1,0 +1,16 @@
+node_modules
+.next
+.next-verify*
+.chrome-*
+out
+.env*.local
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
+pnpm-debug.log*
+
+# 本地调试 / 项目内部数据
+.workbuddy
+*.png.check
+check-*.png
+.idea/

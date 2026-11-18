@@ -1,0 +1,57 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    ".next-verify-2/types/**/*.ts",
+    ".next-verify-2/dev/types/**/*.ts",
+    ".next-verify-3/types/**/*.ts",
+    ".next-verify-3/dev/types/**/*.ts",
+    ".next-verify-4/types/**/*.ts",
+    ".next-verify-4/dev/types/**/*.ts",
+    ".next-verify-5/types/**/*.ts",
+    ".next-verify-5/dev/types/**/*.ts",
+    ".next-verify-6/types/**/*.ts",
+    ".next-verify-6/dev/types/**/*.ts",
+    ".next-verify-7/types/**/*.ts",
+    ".next-verify-7/dev/types/**/*.ts",
+    ".next-verify-8/types/**/*.ts",
+    ".next-verify-8/dev/types/**/*.ts",
+    ".next-verify-9/types/**/*.ts",
+    ".next-verify-9/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

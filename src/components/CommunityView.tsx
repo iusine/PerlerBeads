@@ -31,12 +31,17 @@ export function CommunityView() {
     .slice()
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
     .filter((b) => !(doc.deleted || []).includes(b.id))
+    .filter((b) => isAuth || !(doc.hidden || []).includes(b.id))
     .filter((b) => (filter === 'hidden' ? (doc.hidden || []).includes(b.id) : filter !== 'all' ? !(doc.hidden || []).includes(b.id) : true))
     .filter((b) => (filter === 'mine' ? b.author === (typeof window !== 'undefined' ? localStorage.getItem('pb.author') || '' : '') : true))
     .filter((b) => {
       const q = query.toLowerCase();
       return !q || String(b.title).toLowerCase().includes(q) || String(b.author).toLowerCase().includes(q);
     });
+
+  useEffect(() => {
+    if (!isAuth && filter === 'hidden') setFilter('all');
+  }, [isAuth, filter, setFilter]);
 
   const openUpload = () => {
     const pattern = useStudio.getState().encode();

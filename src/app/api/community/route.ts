@@ -11,8 +11,11 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const PRIVATE_KEY = (process.env.GITHUB_APP_PRIVATE_KEY || '').replace(/\\n/g, '\n').trim();
-const APP_ID = GITHUB_CONFIG.appId;
-const CFG = { owner: GITHUB_CONFIG.owner, repo: GITHUB_CONFIG.repo, branch: GITHUB_CONFIG.branch, path: GITHUB_CONFIG.path };
+const OWNER = process.env.GITHUB_OWNER || GITHUB_CONFIG.owner;
+const REPO = process.env.GITHUB_REPO || GITHUB_CONFIG.repo;
+const BRANCH = process.env.GITHUB_BRANCH || GITHUB_CONFIG.branch;
+const APP_ID = process.env.GITHUB_APP_ID || GITHUB_CONFIG.appId;
+const CFG = { owner: OWNER, repo: REPO, branch: BRANCH, path: GITHUB_CONFIG.path };
 const LOCAL_FILE = path.join(process.cwd(), 'data', 'community.json');
 
 type Remote = { doc: CommunityDoc; sha: string | null };
@@ -60,7 +63,7 @@ async function serverToken(): Promise<string> {
   if (!APP_ID) throw new Error('缺少 GITHUB_APP_ID');
   const now = Math.floor(Date.now() / 1000);
   const jwt = signAppJwt(APP_ID, PRIVATE_KEY);
-  const installationId = await getInstallationId(jwt, CFG.owner, CFG.repo);
+  const installationId = await getInstallationId(jwt, OWNER, REPO);
   return createInstallationToken(jwt, installationId);
 }
 

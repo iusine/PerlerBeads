@@ -124,28 +124,28 @@ export function SettingsModal({ onClose, onGateRevoke }: { onClose: () => void; 
       <div className="row">
         <label className="field" style={{ flex: 1 }}>
           <span>仓库所有者</span>
-          <input type="text" value={GITHUB_CONFIG.owner} readOnly />
+          <input type="text" value={GITHUB_CONFIG.owner} readOnly placeholder="NEXT_PUBLIC_GITHUB_OWNER" />
         </label>
         <label className="field" style={{ flex: 1 }}>
           <span>仓库名</span>
-          <input type="text" value={GITHUB_CONFIG.repo} readOnly />
+          <input type="text" value={GITHUB_CONFIG.repo} readOnly placeholder="NEXT_PUBLIC_GITHUB_REPO" />
         </label>
       </div>
       <div className="row">
         <label className="field" style={{ flex: 1 }}>
           <span>分支</span>
-          <input type="text" value={GITHUB_CONFIG.branch} readOnly />
+          <input type="text" value={GITHUB_CONFIG.branch} readOnly placeholder="NEXT_PUBLIC_GITHUB_BRANCH" />
         </label>
         <label className="field" style={{ flex: 1 }}>
           <span>数据文件</span>
-          <input type="text" value={GITHUB_CONFIG.path} readOnly />
+          <input type="text" value={GITHUB_CONFIG.path} readOnly placeholder="NEXT_PUBLIC_GITHUB_PATH" />
         </label>
       </div>
       <label className="field">
         <span>GitHub App ID</span>
-        <input type="text" value={GITHUB_CONFIG.appId} readOnly />
+        <input type="text" value={GITHUB_CONFIG.appId} readOnly placeholder="NEXT_PUBLIC_GITHUB_APP_ID" />
       </label>
-      <div className="note">以上仓库信息已内置在程序中，无需手动填写。</div>
+      <div className="note">以上信息来自 .env.local，键名与 .env.example 一一对应；修改后需重启开发服务器。</div>
 
       <div className="row-wrap">
         <button className="btn small ghost" onClick={() => void test()} disabled={busy}>

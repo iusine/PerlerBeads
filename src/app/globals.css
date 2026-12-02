@@ -20,7 +20,7 @@ a{color:inherit}
 
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:16px;padding:10px clamp(14px,3vw,28px);background:rgba(250,247,241,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;background:none;border:0;padding:0;text-align:left}
 .brand-logo{width:34px;height:34px;object-fit:contain;flex:none;border-radius:8px}
 .brand b{display:block;font-size:16px;letter-spacing:.01em;white-space:nowrap}
 .brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}

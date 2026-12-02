@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, KeyRound, LockKeyhole, LogOut, RefreshCw, Send, ShieldCheck } from 'lucide-react';
+import { KeyRound, LockKeyhole, LogOut, RefreshCw, Send, ShieldCheck } from 'lucide-react';
 import { Modal } from './Modal';
-import { GITHUB_CONFIG, getSiteConfig, saveSiteConfig, type SiteConfig } from '@/lib/config';
+import { GITHUB_CONFIG } from '@/lib/config';
 import { publicKeyFromPem, readFile } from '@/lib/github-client';
 import { getPrivateKey, setPrivateKeyValue } from '@/lib/private-key-store';
 import { useAuthStore } from '@/hooks/use-auth';
@@ -21,10 +21,7 @@ export function SettingsModal({ onClose, onGateRevoke }: { onClose: () => void; 
   const { isAuth, cached, remaining, importPem, clearAuth, getToken, refresh } = useAuthStore();
   const publishConfig = useCommunity((s) => s.publishConfig);
   const configured = useCommunity((s) => s.configured);
-  const [cfg, setCfg] = useState<SiteConfig>(() => getSiteConfig());
   const [busy, setBusy] = useState(false);
-
-  const update = (key: keyof SiteConfig, value: string) => setCfg((c) => ({ ...c, [key]: value }));
 
   const onFile = async (file?: File) => {
     if (!file) return;
@@ -49,9 +46,8 @@ export function SettingsModal({ onClose, onGateRevoke }: { onClose: () => void; 
   const test = async () => {
     setBusy(true);
     try {
-      saveSiteConfig(cfg);
-      const token = await getToken(cfg);
-      const r = await readFile(cfg, token);
+      const token = await getToken(GITHUB_CONFIG);
+      const r = await readFile(GITHUB_CONFIG, token);
       toast(r.sha ? '连接正常，社区文件已存在' : '连接正常，上传时会新建社区文件');
     } catch (error) {
       toast(`连接失败：${error instanceof Error ? error.message : error}`, 'err');
@@ -80,22 +76,9 @@ export function SettingsModal({ onClose, onGateRevoke }: { onClose: () => void; 
       title="站长设置"
       onClose={onClose}
       footer={
-        <>
-          <button className="btn small ghost" onClick={onClose}>
-            关闭
-          </button>
-          <button
-            className="btn small primary"
-            disabled={busy}
-            onClick={() => {
-              saveSiteConfig(cfg);
-              toast('站点配置已保存在本机');
-              onClose();
-            }}
-          >
-            <Check size={14} /> 保存配置
-          </button>
-        </>
+        <button className="btn small ghost" onClick={onClose}>
+          关闭
+        </button>
       }
     >
       <div className="note">
@@ -141,27 +124,28 @@ export function SettingsModal({ onClose, onGateRevoke }: { onClose: () => void; 
       <div className="row">
         <label className="field" style={{ flex: 1 }}>
           <span>仓库所有者</span>
-          <input type="text" value={cfg.owner} onChange={(e) => update('owner', e.target.value)} placeholder={GITHUB_CONFIG.owner} />
+          <input type="text" value={GITHUB_CONFIG.owner} readOnly />
         </label>
         <label className="field" style={{ flex: 1 }}>
           <span>仓库名</span>
-          <input type="text" value={cfg.repo} onChange={(e) => update('repo', e.target.value)} placeholder={GITHUB_CONFIG.repo} />
+          <input type="text" value={GITHUB_CONFIG.repo} readOnly />
         </label>
       </div>
       <div className="row">
         <label className="field" style={{ flex: 1 }}>
           <span>分支</span>
-          <input type="text" value={cfg.branch} onChange={(e) => update('branch', e.target.value)} />
+          <input type="text" value={GITHUB_CONFIG.branch} readOnly />
         </label>
         <label className="field" style={{ flex: 1 }}>
           <span>数据文件</span>
-          <input type="text" value={cfg.path} onChange={(e) => update('path', e.target.value)} />
+          <input type="text" value={GITHUB_CONFIG.path} readOnly />
         </label>
       </div>
       <label className="field">
         <span>GitHub App ID</span>
-        <input type="text" value={cfg.appId} onChange={(e) => update('appId', e.target.value)} placeholder="App ID" />
+        <input type="text" value={GITHUB_CONFIG.appId} readOnly />
       </label>
+      <div className="note">以上仓库信息已内置在程序中，无需手动填写。</div>
 
       <div className="row-wrap">
         <button className="btn small ghost" onClick={() => void test()} disabled={busy}>

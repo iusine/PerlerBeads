@@ -40,10 +40,10 @@ export default function Home() {
   return (
     <>
       <header className="topbar">
-        <div className="brand">
+        <button type="button" className="brand" onClick={() => go('studio')} title="返回拼豆桌">
           <img className="brand-logo" src="/luoxiaohei.png" alt="" aria-hidden="true" />
           <span><b>拼豆吧</b><small>BEAD STUDIO</small></span>
-        </div>
+        </button>
         <nav className="nav" aria-label="主导航">
           {NAV.map((item) => (
             <button key={item.id} className={route === item.id ? 'active' : ''} onClick={() => go(item.id)}>
